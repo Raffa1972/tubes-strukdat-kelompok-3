@@ -1,0 +1,5 @@
+build/
+*.exe
+pokemon
+inventory.txt
+.vscode/

@@ -1,0 +1,131 @@
+PSEUDOCODE – POKÉMON FIRE RED CONSOLE SIMULATOR
+
+A. SINGLY LINKED LIST – PARTY MANAGEMENT
+
+TYPE PokemonNode
+    nama : string
+    tipe : string
+    level : integer
+    next : pointer to PokemonNode
+ENDTYPE
+
+TYPE PokemonParty
+    head : pointer to PokemonNode
+    jumlah : integer
+ENDTYPE
+
+PROCEDURE TambahPokemon(party, nama, tipe, level)
+    IF nama kosong THEN
+        tampilkan pesan kesalahan
+    ELSE IF party.jumlah = 6 THEN
+        tampilkan "Party penuh"
+    ELSE IF CariPokemon(party, nama) ditemukan THEN
+        tampilkan "Pokemon sudah ada"
+    ELSE
+        buat node baru
+        isi data node
+        IF party.head = NIL THEN
+            party.head = node baru
+        ELSE
+            current = party.head
+            WHILE current.next != NIL
+                current = current.next
+            ENDWHILE
+            current.next = node baru
+        ENDIF
+        party.jumlah = party.jumlah + 1
+    ENDIF
+ENDPROCEDURE
+
+PROCEDURE HapusPokemon(party, posisi)
+    validasi posisi antara 1 dan party.jumlah
+    IF posisi tidak valid THEN
+        tampilkan pesan kesalahan
+    ELSE IF posisi = 1 THEN
+        target = party.head
+        party.head = target.next
+    ELSE
+        cari node sebelum posisi
+        target = node_sebelum.next
+        node_sebelum.next = target.next
+    ENDIF
+    putuskan target.next
+    party.jumlah = party.jumlah - 1
+ENDPROCEDURE
+
+PROCEDURE TukarUrutan(party, posisiA, posisiB)
+    validasi kedua posisi
+    cari nodeA dan nodeB
+    tukar nama, tipe, dan level pada kedua node
+ENDPROCEDURE
+
+FUNCTION CariPokemon(party, nama)
+    current = party.head
+    WHILE current != NIL
+        IF current.nama sama dengan nama
+            RETURN current
+        ENDIF
+        current = current.next
+    ENDWHILE
+    RETURN NIL
+ENDFUNCTION
+
+PROCEDURE TampilkanParty(party)
+    current = party.head
+    WHILE current != NIL
+        tampilkan data current
+        current = current.next
+    ENDWHILE
+ENDPROCEDURE
+
+
+B. N-ARY TREE – EVOLUTION TREE
+
+TYPE EvolutionNode
+    nama : string
+    tipe : string
+    batu : string
+    first_child : pointer to EvolutionNode
+    next_sibling : pointer to EvolutionNode
+ENDTYPE
+
+FUNCTION CariEvolusi(node, nama)
+    IF node = NIL THEN
+        RETURN NIL
+    ENDIF
+    IF node.nama sama dengan nama THEN
+        RETURN node
+    ENDIF
+    child = node.first_child
+    WHILE child != NIL
+        hasil = CariEvolusi(child, nama)
+        IF hasil != NIL THEN
+            RETURN hasil
+        ENDIF
+        child = child.next_sibling
+    ENDWHILE
+    RETURN NIL
+ENDFUNCTION
+
+PROCEDURE TampilkanPilihanEvolusi(tree, nama)
+    node = CariEvolusi(tree.root, nama)
+    IF node tidak ditemukan THEN
+        tampilkan pesan
+    ELSE
+        child = node.first_child
+        WHILE child != NIL
+            tampilkan child.nama, child.tipe, child.batu
+            child = child.next_sibling
+        ENDWHILE
+    ENDIF
+ENDPROCEDURE
+
+PROCEDURE ProsesEvolusi(party, tree, nama, pilihan)
+    pastikan nama ditemukan dalam party
+    cari node evolusi berdasarkan nama
+    tampilkan anak sebagai pilihan evolusi
+    validasi pilihan pengguna
+    minta konfirmasi batu evolusi
+    jika dikonfirmasi:
+        perbarui nama dan tipe Pokémon pada node party
+ENDPROCEDURE

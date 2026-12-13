@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon FireRed — GUI Prototype</title>
+<style>
+:root{--bg:#101722;--panel:#1b2838;--panel2:#223247;--line:#35485d;--txt:#f3f6fa;--muted:#a8b5c4;--red:#e94e4e;--gold:#f3c65b;--green:#6bd19a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#293b51,transparent 38%),var(--bg);color:var(--txt);font:15px Segoe UI,Arial,sans-serif}
+.app{max-width:1100px;margin:auto;padding:26px 18px 45px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#ff795f,#bd3547);display:grid;place-items:center;font-size:25px}
+h1{font-size:19px;margin:0}.muted{color:var(--muted);font-size:12px;margin-top:4px}.status{border:1px solid #37674f;background:#183729;color:#baf0ce;border-radius:30px;padding:8px 12px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}.panel,.heroMain,.stats{background:linear-gradient(145deg,#223247,#192635);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 12px 32px #0003}
+.eyebrow{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1.5px}.hero h2{font-size:32px;margin:10px 0}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.stat{display:flex;justify-content:space-between;margin:9px 0;color:var(--muted);font-size:13px}.stat b{color:var(--txt)}.bar{height:8px;border-radius:20px;background:#101923;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:50%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}.tab,button{border:1px solid var(--line);background:#24364a;color:var(--txt);border-radius:10px;padding:10px 13px;font-weight:650;cursor:pointer}.tab{color:var(--muted)}.tab.active,button.primary{background:var(--red);border-color:var(--red);color:white}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:15px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.head h3{font-size:16px;margin:0}.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.slot{background:#152231;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:11px;min-height:105px}.slot.empty{border-style:dashed;justify-content:center;color:#718398}
+.emoji{width:50px;height:50px;border-radius:14px;background:#2e4359;display:grid;place-items:center;font-size:28px;flex:none}.name{font-weight:800}.meta{font-size:11px;color:var(--muted);margin-top:5px}.level{font-size:11px;color:var(--gold);margin-top:5px}.mini{font-size:10px;padding:5px 8px;margin-top:7px}
+label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}input,select{width:100%;background:#111d2a;color:white;border:1px solid var(--line);border-radius:9px;padding:11px;margin-bottom:11px}
+.actions button{width:100%;margin-bottom:9px}.message{padding:10px;border:1px solid #315b49;background:#153326;color:#b8e9ca;border-radius:10px;font-size:12px;margin-top:12px;min-height:38px}.note{font-size:11px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}.tree{text-align:center;padding:12px 0 20px}.root{display:inline-block;padding:14px 25px;background:#30465e;border:1px solid #627c99;border-radius:12px;font-weight:800}.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px;position:relative}.branches:before{content:"";height:1px;background:#6a819a;position:absolute;top:-13px;left:16%;right:16%}.branch{background:#172738;border:1px solid var(--line);border-radius:13px;padding:14px 8px}.branch .big{font-size:27px}.branch strong{display:block;margin:6px}.branch small{color:var(--muted);font-size:10px}.info{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info article{background:#152332;border:1px solid var(--line);padding:15px;border-radius:12px}.info h4{margin:0 0 8px}.info p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.foot{text-align:center;color:#718095;font-size:11px;margin-top:20px}
+.modal{display:none;position:fixed;inset:0;background:#000a;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{max-width:380px;width:100%;background:#203044;border:1px solid var(--line);border-radius:16px;padding:20px}.dialog button{margin-top:12px}
+@media(max-width:760px){.hero,.layout{grid-template-columns:1fr}}@media(max-width:500px){.slots,.info{grid-template-columns:1fr}.hero h2{font-size:25px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo">◉</div><div><h1>POKÉMON FIRE RED</h1><div class="muted">Party Management Simulator · Struktur Data</div></div></div><div class="status">● GUI Prototype</div></header>
+<section class="hero">
+<div class="heroMain"><div class="eyebrow">TRAINER DASHBOARD</div><h2>Kelola Pokémon Party-mu</h2><p>Atur anggota party, cari Pokémon, tukar urutan, dan lihat gambaran pohon evolusi. Prototype ini dibuat sebagai visualisasi mekanik tugas besar.</p></div>
+<div class="stats"><div class="stat"><span>Anggota party</span><b id="count">3 / 6</b></div><div class="bar"><span id="bar"></span></div><div class="stat" style="margin-top:17px"><span>Struktur linier</span><b>Singly Linked List</b></div><div class="stat"><span>Struktur nonlinier</span><b>Tree</b></div></div></section>
+<nav class="tabs"><button class="tab active" data-page="party">⚡ Pokémon Party</button><button class="tab" data-page="evolution">🌿 Evolution Tree</button><button class="tab" data-page="data">▦ Struktur Data</button></nav>
+<section id="party" class="page"><div class="layout">
+<div class="panel"><div class="head"><div><h3>Party Pokémon</h3><div class="muted">Urutan anggota · maksimal 6 Pokémon</div></div><span class="eyebrow">SLL</span></div><div class="slots" id="slots"></div><div class="message" id="msg">Party awal berhasil dimuat.</div></div>
+<div class="panel actions"><div class="head"><div><h3>Kelola Party</h3><div class="muted">Operasi melalui input pengguna</div></div></div>
+<label>Nama Pokémon</label><input id="newName" placeholder="Contoh: Snorlax"><label>Tipe Pokémon</label><input id="newType" placeholder="Contoh: Normal"><label>Level</label><input id="newLevel" type="number" min="1" max="100" value="5"><button class="primary" id="add">＋ Tambah Pokémon</button>
+<hr style="border-color:var(--line);width:100%;margin:8px 0">
+<label>Cari Pokémon</label><input id="search" placeholder="Nama Pokémon"><button id="find">⌕ Cari Pokémon</button>
+<label style="margin-top:7px">Tukar urutan (nomor slot)</label><div style="display:flex;gap:8px"><select id="a"><option value="">Slot A</option></select><select id="b"><option value="">Slot B</option></select></div><button id="swap">⇄ Tukar Urutan</button><p class="note">Klik Hapus pada kartu Pokémon untuk menghapusnya. Nomor slot dimulai dari 1.</p></div></div></section>
+<section id="evolution" class="page hidden"><div class="panel"><div class="head"><div><h3>Evolution Tree — Eevee</h3><div class="muted">N-ary Tree: satu root dengan tiga child</div></div><span class="eyebrow">TREE</span></div>
+<div class="tree"><div class="root">🦊 Eevee <small style="display:block;color:#b6c4d3;font-weight:400">Root · Normal</small></div><div class="branches">
+<div class="branch"><div class="big">💧</div><strong>Vaporeon</strong><small>Water · Water Stone</small><br><button class="mini evo" data-evo="Vaporeon">Pilih</button></div>
+<div class="branch"><div class="big">⚡</div><strong>Jolteon</strong><small>Electric · Thunder Stone</small><br><button class="mini evo" data-evo="Jolteon">Pilih</button></div>
+<div class="branch"><div class="big">🔥</div><strong>Flareon</strong><small>Fire · Fire Stone</small><br><button class="mini evo" data-evo="Flareon">Pilih</button></div></div></div>
+<div class="message" id="evoMsg">Pilih salah satu evolusi untuk melihat simulasi.</div><p class="note">Visualisasi evolusi Eevee disederhanakan untuk menggambarkan relasi parent-child pada Tree.</p></div></section>
+<section id="data" class="page hidden"><div class="panel"><div class="head"><div><h3>Peran Struktur Data</h3><div class="muted">Alasan pemilihan struktur data</div></div></div><div class="info">
+<article><h4>⛓ Singly Linked List — Linier</h4><p>Setiap node menyimpan nama, tipe, level, dan pointer ke node berikutnya. Dipakai untuk insert, delete, search, swap/update, dan traversal anggota party.</p></article>
+<article><h4>🌳 Tree — Nonlinier</h4><p>Eevee menjadi root dengan beberapa child sebagai pilihan evolusi. Pencarian pada pohon menggunakan DFS.</p></article>
+<article><h4>Operasi Party</h4><p>Insert: tambah Pokémon. Delete: hapus berdasarkan posisi. Search: cari nama. Update/Swap: ubah data atau tukar posisi. Traversal: tampilkan anggota party.</p></article>
+<article><h4>Batasan Prototype</h4><p>Web ini merupakan gambaran UI interaktif. Implementasi ADT yang dinilai tetap berada pada program Python console dan perlu diuji terpisah.</p></article></div></div></section>
+<div class="foot">Prototype tugas besar Struktur Data · Inspirasi Pokémon FireRed · Bukan game Pokémon resmi</div></main>
+<div class="modal" id="modal"><div class="dialog"><h3>Konfirmasi Evolusi</h3><p id="modalText" class="note"></p><button id="yes" class="primary">Konfirmasi</button> <button id="no">Batal</button></div></div>
+<script>
+const party=[{name:"Pikachu",type:"Electric",level:15,emoji:"⚡"},{name:"Eevee",type:"Normal",level:10,emoji:"🦊"},{name:"Charizard",type:"Fire / Flying",level:36,emoji:"🔥"}];
+const icons={Pikachu:"⚡",Eevee:"🦊",Charizard:"🔥",Vaporeon:"💧",Jolteon:"⚡",Flareon:"🔥",Snorlax:"😴"};
+const evo={Vaporeon:["Water","Water Stone","💧"],Jolteon:["Electric","Thunder Stone","⚡"],Flareon:["Fire","Fire Stone","🔥"]};let pending="";
+const el=id=>document.getElementById(id), safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){el("count").textContent=party.length+" / 6";el("bar").style.width=(party.length/6*100)+"%";el("slots").innerHTML="";
+for(let i=0;i<6;i++){let p=party[i],d=document.createElement("div");d.className="slot"+(p?"":" empty");d.innerHTML=p?`<div class="emoji">${p.emoji||icons[p.name]||"🔴"}</div><div><div class="name">${safe(p.name)}</div><div class="meta">${safe(p.type)}</div><div class="level">LEVEL ${p.level}</div><button class="mini" data-del="${i}">Hapus</button> <span class="meta">Slot ${i+1}</span></div>`:"＋ Slot kosong";el("slots").appendChild(d)}
+["a","b"].forEach(id=>{let s=el(id),old=s.value;s.innerHTML='<option value="">Pilih slot</option>';party.forEach((p,i)=>{let o=document.createElement("option");o.value=i;o.textContent=(i+1)+". "+p.name;s.appendChild(o)});if(old!==""&&Number(old)<party.length)s.value=old})}
+el("slots").addEventListener("click",e=>{let b=e.target.closest("[data-del]");if(!b)return;let p=party.splice(+b.dataset.del,1)[0];render();el("msg").textContent=p.name+" dihapus dari party."});
+el("add").onclick=()=>{let name=el("newName").value.trim(),type=el("newType").value.trim()||"Unknown",level=Number(el("newLevel").value);if(!name)return el("msg").textContent="Masukkan nama Pokémon.";if(party.length>=6)return el("msg").textContent="Party penuh. Maksimal 6 Pokémon.";if(!Number.isInteger(level)||level<1||level>100)return el("msg").textContent="Level harus 1–100.";if(party.some(p=>p.name.toLowerCase()===name.toLowerCase()))return el("msg").textContent="Pokémon sudah ada.";party.push({name,type,level,emoji:icons[name]||"🔴"});render();el("msg").textContent=name+" berhasil ditambahkan.";el("newName").value="";el("newType").value=""};
+el("find").onclick=()=>{let q=el("search").value.trim().toLowerCase();if(!q)return el("msg").textContent="Masukkan nama Pokémon.";let i=party.findIndex(p=>p.name.toLowerCase()===q);el("msg").textContent=i<0?"Pokémon tidak ditemukan.":`Ditemukan di slot ${i+1}: ${party[i].name}, ${party[i].type}, level ${party[i].level}.`};
+el("swap").onclick=()=>{if(el("a").value===""||el("b").value==="")return el("msg").textContent="Pilih dua slot.";let a=+el("a").value,b=+el("b").value;if(a===b)return el("msg").textContent="Pilih dua slot berbeda.";[party[a],party[b]]=[party[b],party[a]];render();el("msg").textContent="Urutan berhasil ditukar."};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==b.dataset.page))});
+document.querySelectorAll(".evo").forEach(b=>b.onclick=()=>{pending=b.dataset.evo;el("modalText").textContent=`Simulasikan Eevee berevolusi menjadi ${pending} menggunakan ${evo[pending][1]}?`;el("modal").classList.add("show")});
+el("no").onclick=()=>{el("modal").classList.remove("show");pending=""};
+el("yes").onclick=()=>{el("modal").classList.remove("show");let i=party.findIndex(p=>p.name.toLowerCase()==="eevee");if(i<0){el("evoMsg").textContent="Eevee belum ada di party. Tambahkan Eevee terlebih dahulu.";return}let old=party[i].name;party[i]={...party[i],name:pending,type:evo[pending][0],emoji:evo[pending][2]};render();el("evoMsg").textContent=old+" berhasil berevolusi menjadi "+pending+".";el("msg").textContent=old+" berevolusi menjadi "+pending+".";pending=""};
+render();
+</script></body></html>
