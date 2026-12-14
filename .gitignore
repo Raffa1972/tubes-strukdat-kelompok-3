@@ -16,3 +16,11 @@ venv/
 .vscode/
 build/
 inventory.txt
+
+*.bak
+*.exe
+*.tmp
+party.txt
+party.txt.*
+inventory.txt
+inventory.txt.*

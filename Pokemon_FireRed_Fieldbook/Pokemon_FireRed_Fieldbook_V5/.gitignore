@@ -1,0 +1,9 @@
+build/
+*.exe
+pokemon
+inventory.txt
+.vscode/
+party.txt
+party.txt.tmp
+inventory.txt.tmp
+*.bak

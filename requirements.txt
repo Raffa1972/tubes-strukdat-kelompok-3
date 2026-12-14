@@ -1,1 +1,0 @@
-# Tidak ada library eksternal yang diperlukan.
